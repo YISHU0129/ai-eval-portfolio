@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王添明 · AI 评测项目集</title>
+<style>
+:root{--ink:#16181d;--mut:#5c6270;--line:#e4e6eb;--acc:#2456d6;--bg:#fafbfc}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 72px}
+h1{font-size:34px;margin:0 0 6px}.sub{color:var(--mut);font-size:16px;margin:0 0 22px}
+.overview{font-size:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 16px}
+.card h2{font-size:20px;margin:0 0 4px}.tag{color:var(--acc);font-size:13px;font-weight:600;letter-spacing:.04em}
+.card p{margin:8px 0;color:#2b2f38}.nums{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.num{background:#eef3ff;color:#1d439f;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+a{color:var(--acc);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+footer{color:var(--mut);font-size:14px;margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>王添明</h1>
+<p class="sub">哈尔滨师范大学 地理信息科学 2027 届 · AI 产品 / 大模型评测 · 给 AI 造尺子，然后量它</p>
+
+<p class="overview">过去半年我独立完成并开源了四个同主题的 AI 评测项目，核心方法是给 AI 造尺子、再用尺子量它：项目一对文心、豆包、DeepSeek 做 72 组空间数据能力对照评测，整体正确率 66.7%，沉淀 11 类错误分类并输出 PRD 与 Figma 原型；项目二用 Dify 搭建 RAG 问答流程并埋入毒文档做失效评测，归纳出过度扩写、该拒答不拒答等 4 类失效模式，用黄金上下文对照拆分检索与生成的责任；项目三把评测判定做成可交互的离线复现台，容差滑杆下复算与人工记录 72 组逐行一致、三产品排名全程稳定；项目四给可调用工具的 Agent 设计带坑任务，只加 3 条产品规则就把 DeepSeek 真实复跑通过率从 3/9 提到 9/9。四个项目证明的是同一件事：我能定判据、量模型、归因失效，并把结论转成可落地的产品建议。</p>
+
+<div class="card">
+<div class="tag">项目一 · 竞品对照与指标体系</div>
+<h2>AI 空间数据能力评测</h2>
+<p>8 类任务 × 3 种问法 × 3 个产品共 72 组对照，分档容差与三级判分；沉淀 11 类错误分类、35 条自检档案，输出 4 页 PRD 与 Figma 原型。</p>
+<div class="nums"><span class="num">整体 66.7%</span><span class="num">文心 72.9% / 豆包 64.6% / DeepSeek 62.5%</span><span class="num">检索类 100%</span><span class="num">投影坐标 22.2%</span></div>
+<div class="links"><a href="https://github.com/YISHU0129/ai-geo-eval">GitHub 仓库 →</a></div>
+</div>
+
+<div class="card">
+<div class="tag">项目二 · badcase 归因</div>
+<h2>RAG 失效评测</h2>
+<p>Dify 搭建问答流程，10 份手册混入 3 份毒文档切 53 个 chunk，9 道题含 2 道无答案题；用黄金上下文对照拆分生成侧与检索侧责任，输出 5 条产品建议。</p>
+<div class="nums"><span class="num">正确率 55.6%</span><span class="num">召回失败 0 题</span><span class="num">过度扩写 9/9</span><span class="num">4 类失效模式</span></div>
+<div class="links"><a href="https://github.com/YISHU0129/rag-failure-eval">GitHub 仓库 →</a></div>
+</div>
+
+<div class="card">
+<div class="tag">项目三 · 工具原型</div>
+<h2>评测复现台</h2>
+<p>把 72 组评测判定做成离线网页工具，27 组数值题按容差滑杆动态判分；复算与人工记录逐行一致，容差 0.40–2.00 倍区间内三产品排名全程未变。</p>
+<div class="nums"><span class="num">复算 66.67%</span><span class="num">72/72 逐行一致</span><span class="num">排名全程稳定</span></div>
+<div class="links"><a href="https://yishu0129.github.io/geo-eval-bench">在线版（可直接玩）→</a><a href="https://github.com/YISHU0129/geo-eval-bench">GitHub 仓库 →</a></div>
+</div>
+
+<div class="card">
+<div class="tag">项目四 · 规则加固与效果验证</div>
+<h2>Agent 行为评测</h2>
+<p>给可调用工具的 Agent 设计 3 类带坑任务，对照基线版与仅加 3 条产品规则的加固版；DeepSeek 真实复跑验证规则杠杆，判分口径误判被发现并修订重判。</p>
+<div class="nums"><span class="num">基线 3/9 → 加固 9/9</span><span class="num">工具调用 1.1 → 2.1 次/任务</span><span class="num">判分口径 v2</span></div>
+<div class="links"><a href="https://github.com/YISHU0129/agent-behavior-eval">GitHub 仓库 →</a></div>
+</div>
+
+<footer>
+联系：18746327690@163.com · <a href="https://github.com/YISHU0129">GitHub 主页</a> · 可立即到岗，每周 5 天，连续 3.5 个月
+</footer>
+</div>
+</body>
+</html>
